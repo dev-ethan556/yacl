@@ -12,29 +12,30 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-load("//bazel:yacl.bzl", "yacl_cc_library")
+load("//bazel:yacl.bzl", "yacl_cc_binary", "yacl_cc_library")
 
 package(default_visibility = ["//visibility:public"])
-
-yacl_cc_library(
-    name = "hash_util",
-    srcs = ["hash_util.cc"],
-    hdrs = ["hash_util.h"],
-    deps = [
-        "//yacl/base:int128",
-        "//yacl/crypto/base/hash:ssl_hash",
-        "@com_github_blake3team_blake3//:blake3_c",
-    ],
-)
 
 yacl_cc_library(
     name = "rand",
     srcs = ["rand.cc"],
     hdrs = ["rand.h"],
+    # Openssl::libcrypto requires `dlopen`...
+    linkopts = ["-ldl"],
     deps = [
         "//yacl/base:exception",
         "//yacl/base:int128",
         "//yacl/crypto/tools:prg",
+        "@com_github_openssl_openssl//:openssl",
         "@com_google_absl//absl/types:span",
+    ],
+)
+
+yacl_cc_binary(
+    name = "rand_bench",
+    srcs = ["rand_bench.cc"],
+    deps = [
+        ":rand",
+        "@com_github_google_benchmark//:benchmark_main",
     ],
 )
