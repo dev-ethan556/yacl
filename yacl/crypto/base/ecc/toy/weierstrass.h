@@ -14,46 +14,21 @@
 
 #pragma once
 
-#include "yacl/crypto/base/ecc/ecc_spi.h"
+#include "yacl/crypto/base/ecc/toy/common.h"
 
 namespace yacl::crypto::toy {
 
-struct WeierstrassCurveParam {
-  MPInt A;
-  MPInt B;
-  AffinePoint G;
-  MPInt p;
-  MPInt n;
-  MPInt h;
-
-  WeierstrassCurveParam() = default;
-};
-
 // y^2 = x^3 + Ax + B
-class ToyWeierstrassGroup : public EcGroup {
+class ToyWeierstrassGroup : public ToyEcGroup {
  public:
-  static std::unique_ptr<EcGroup> Create(const CurveMeta &meta);
-  static bool IsSupported(const CurveMeta &meta);
+  using ToyEcGroup::ToyEcGroup;
 
-  std::string GetLibraryName() const override;
-
-  MPInt GetCofactor() const override;
-  MPInt GetField() const override;
-  MPInt GetOrder() const override;
-  EcPoint GetGenerator() const override;
   std::string ToString() override;
 
   EcPoint Add(const EcPoint &p1, const EcPoint &p2) const override;
-  EcPoint Sub(const EcPoint &p1, const EcPoint &p2) const override;
-  EcPoint Double(const EcPoint &p) const override;
 
-  EcPoint MulBase(const MPInt &scalar) const override;
-  EcPoint Mul(const MPInt &scalar, const EcPoint &point) const override;
-  EcPoint MulDoubleBase(const MPInt &s1, const EcPoint &p1,
-                        const MPInt &s2) const override;
-  EcPoint Div(const EcPoint &point, const MPInt &scalar) const override;
+  EcPoint Mul(const EcPoint &point, const MPInt &scalar) const override;
   EcPoint Negate(const EcPoint &point) const override;
-  AffinePoint GetAffinePoint(const EcPoint &point) const override;
 
   Buffer SerializePoint(const EcPoint &point,
                         PointOctetFormat format) const override;
@@ -70,11 +45,7 @@ class ToyWeierstrassGroup : public EcGroup {
   bool IsInfinity(const AffinePoint &point) const;
 
  private:
-  ToyWeierstrassGroup(const CurveMeta &curve_meta,
-                      const WeierstrassCurveParam &param);
   AffinePoint Add(const AffinePoint &p1, const AffinePoint &p2) const;
-
-  WeierstrassCurveParam params_;
 };
 
 }  // namespace yacl::crypto::toy
