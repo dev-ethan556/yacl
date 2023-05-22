@@ -19,6 +19,7 @@ package(default_visibility = ["//visibility:public"])
 yacl_cc_library(
     name = "ecc",
     deps = [
+        "//yacl/crypto/base/ecc/libsodium",
         "//yacl/crypto/base/ecc/openssl",
         "//yacl/crypto/base/ecc/toy",
     ],
