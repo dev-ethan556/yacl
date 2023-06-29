@@ -15,8 +15,7 @@
 #pragma once
 
 #define CONFIGURED 1
-// TODO: fix TI MODE
-// #define HAVE_TI_MODE
+#define HAVE_TI_MODE
 
 extern "C" {
 #include "sodium/private/ed25519_ref10.h"
